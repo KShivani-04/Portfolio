@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Kannuri Reethu Sai Shivani - Computer Science student specializing in AI Systems for Visual Intelligence, Machine Learning, Deep Learning and Computer Vision.">
+  <title>Kannuri Reethu Sai Shivani | AI & ML Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    :root{
+      --bg:#0f120d; --bg2:#161b10;
+      --card:rgba(224,232,196,.05);
+      --text:#f2f4e9; --muted:#a6ae97;
+      --accent:#8a9a5b; --light:#b7c47f; --accent2:#c9a24b;
+      --border:rgba(200,214,160,.12);
+      --display:'Libre Caslon Display',serif;
+      --mono:'JetBrains Mono',monospace;
+      --body:'Inter',"Segoe UI",Arial,sans-serif;
+    }
+    body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    h1,h2,h3,.logo,.btn,.section-label{font-family:var(--display)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,90%);margin:auto}
+
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,10,16,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}.logo span{color:var(--light)}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{color:var(--muted);font-size:.92rem;transition:.3s;font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+    .menu-btn{display:none;background:none;border:0;color:white;font-size:1.6rem;cursor:pointer}
+
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+    .hero:before{content:"";position:absolute;width:480px;height:480px;background:var(--accent);filter:blur(190px);opacity:.22;top:8%;right:-120px;border-radius:50%}
+    .hero:after{content:"";position:absolute;width:360px;height:360px;background:var(--accent2);filter:blur(180px);opacity:.14;bottom:0%;left:-100px;border-radius:50%}
+    .hero-content{max-width:820px;position:relative;z-index:2}
+    .tag{display:block;color:var(--light);font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:.82rem;margin-bottom:22px;font-weight:600}
+    .hero h1{font-size:clamp(2.6rem,6.2vw,5rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:26px;font-weight:400}
+    .hero h1 span{color:var(--light)}
+    .subtitle{font-family:var(--body);color:var(--light);font-size:1.2rem;font-weight:600;margin-bottom:24px}
+    .hero p{max-width:640px;color:var(--muted);font-size:1.12rem;margin-bottom:38px}
+    .buttons{display:flex;gap:16px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.3s;display:inline-block;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-primary:hover{background:var(--light);transform:translateY(-3px);box-shadow:0 12px 32px rgba(124,110,240,.35)}
+    .btn-secondary{border:1px solid var(--border);color:var(--text)}
+    .btn-secondary:hover{border-color:var(--accent);transform:translateY(-3px)}
+
+    section{padding:110px 0}
+    .section-label{color:var(--light);text-transform:uppercase;font-size:.75rem;letter-spacing:.18em;margin-bottom:12px;font-weight:700}
+    .section-title{font-size:clamp(2rem,4.6vw,3rem);margin-bottom:22px;letter-spacing:-.02em;font-weight:700}
+    .section-description{color:var(--muted);max-width:680px;margin-bottom:48px}
+
+    .about,.projects{background:var(--bg2)}
+    .about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:center}
+    .about-card{border:1px solid var(--border);background:var(--card);border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;max-width:280px}
+    .about-card h3{font-size:2.9rem;color:var(--light);margin-bottom:6px}
+    .about-card p{color:var(--muted);font-size:.88rem}
+    .about-text p{color:var(--muted);margin-bottom:18px}
+    .education{margin-top:26px;padding:20px 22px;border-left:3px solid var(--accent);background:rgba(124,110,240,.06);border-radius:0 12px 12px 0}
+    .education strong{display:block;margin-bottom:5px;font-family:var(--display)}
+    .education span{color:var(--muted);font-size:.9rem}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .skill-card{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:26px;transition:.3s}
+    .skill-card:hover{transform:translateY(-6px);border-color:rgba(169,155,255,.5);background:rgba(124,110,240,.08)}
+    .skill-card h3{margin-bottom:10px;font-size:1rem}
+    .skill-card p{color:var(--muted);font-size:.9rem}
+
+    .project-card{border:1px solid var(--border);border-radius:20px;padding:38px;background:var(--card);transition:.35s}
+    .project-card:hover{transform:translateY(-8px);border-color:rgba(169,155,255,.45)}
+    .project-number{color:var(--light);font-size:.8rem;font-weight:700;margin-bottom:16px;letter-spacing:.06em}
+    .project-card h3{font-size:1.6rem;margin-bottom:14px;font-weight:700}
+    .project-card p{color:var(--muted);font-size:.98rem;margin-bottom:22px;max-width:70ch}
+    .project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+    .project-tags span{font-size:.78rem;padding:6px 11px;border-radius:6px;background:rgba(124,110,240,.12);color:var(--light)}
+    .model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .model-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(255,255,255,.03)}
+    .model-card h4{font-size:.92rem;margin-bottom:6px;color:var(--text)}
+    .model-card p{color:var(--muted);font-size:.78rem;margin:0}
+    .model-card.best{border-color:rgba(65,214,195,.5);background:rgba(65,214,195,.07)}
+    .model-card.best h4{color:var(--accent2)}
+    .metric-row{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+    .metric-row .m{display:flex;flex-direction:column}
+    .metric-row .m b{font-family:var(--display);font-size:1.5rem;color:var(--light)}
+    .metric-row .m span{color:var(--muted);font-size:.8rem}
+
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .cert-card{display:flex;gap:18px;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:26px;transition:.3s}
+    .cert-card:hover{transform:translateY(-5px);border-color:rgba(169,155,255,.5);background:rgba(124,110,240,.08)}
+    .cert-icon{min-width:40px;height:40px;border-radius:10px;background:rgba(124,110,240,.14);color:var(--light);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:var(--display)}
+    .cert-card h3{font-size:1.02rem;line-height:1.4;margin-bottom:8px}
+    .cert-card p{color:var(--light);font-size:.85rem;margin-bottom:6px}
+    .cert-card span{color:var(--muted);font-size:.82rem}
+
+    .intern-card{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:30px;margin-top:24px}
+    .intern-card .when{color:var(--light);font-size:.85rem;font-weight:600;margin-bottom:10px;display:block}
+    .intern-card h3{font-size:1.15rem;margin-bottom:14px}
+    .intern-card ul{padding-left:20px;color:var(--muted);font-size:.94rem}
+    .intern-card li{margin-bottom:8px}
+    .intern-card li::marker{color:var(--light)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+    .contact-info p{color:var(--muted);margin-bottom:25px}
+    .contact-details{display:flex;flex-direction:column;gap:14px;color:var(--muted)}
+    .contact-details a{transition:.3s}.contact-details a:hover{color:var(--light)}
+    form{display:flex;flex-direction:column;gap:15px}
+    input,textarea{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.03);color:white;outline:0;font-family:inherit;transition:.3s}
+    input:focus,textarea:focus{border-color:var(--accent)}
+    textarea{min-height:140px;resize:vertical}
+    .socials{display:flex;gap:12px;margin-top:26px}
+    .socials a{width:44px;height:44px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:.3s;font-family:var(--display)}
+    .socials a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+
+    footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+    @media(max-width:900px){
+      .model-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:800px){
+      .nav-links{position:absolute;top:72px;left:0;width:100%;flex-direction:column;align-items:center;padding:26px 0;background:rgba(10,10,16,.97);border-bottom:1px solid var(--border);display:none}
+      .nav-links.active{display:flex}
+      .menu-btn{display:block}
+      .about-grid,.contact-grid{grid-template-columns:1fr}
+      .about-card{max-width:100%}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .cert-grid{grid-template-columns:1fr}
+      .model-grid{grid-template-columns:1fr}
+      section{padding:80px 0}
+    }
+    @media(max-width:500px){
+      .skills-grid{grid-template-columns:1fr}
+      .hero p{font-size:1rem}
+      .btn{width:100%;text-align:center}
+    }
+  </style>
+</head>
+<body>
+<header><div class="container"><nav>
+  <a href="#home" class="logo">Shivani<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav></div></header>
+
+<main>
+<section class="hero" id="home"><div class="container"><div class="hero-content">
+  <span class="tag">Hello, I'm</span>
+  <h1>Kannuri Reethu Sai Shivani</h1>
+  <p class="subtitle">Computer Science Student · AI / ML Enthusiast</p>
+  <p>A Computer Science student at KL University with a strong interest in Artificial Intelligence, Machine Learning, Deep Learning, and Computer Vision — currently focused on building models that can see and reason about the real world.</p>
+  <div class="buttons"><a href="#projects" class="btn btn-primary">View My Work</a><a href="#contact" class="btn btn-secondary">Let's Connect</a></div>
+</div></div></section>
+
+<section class="about" id="about"><div class="container">
+  <div class="section-label">About Me</div><h2 class="section-title">Curious. Analytical. Always Learning.</h2>
+  <div class="about-grid">
+    <div class="about-card"><div><h3>9.17</h3><p>CGPA • KL University</p></div></div>
+    <div class="about-text">
+      <p>I am a Computer Science student specializing in AI Systems for Visual Intelligence, with practical experience in AI-based projects, data processing, model training, and image-related technologies.</p>
+      <p>I enjoy solving real-world problems by combining programming, data, and intelligent models — whether that means comparing detection architectures, evaluating model performance, or turning raw image data into something a machine can actually reason about.</p>
+      <p>Alongside academics, I've gained hands-on exposure through an AI/ML full-stack internship, and I continue building on my Python and C fundamentals with every project.</p>
+      <div class="education"><strong>B.Tech in Computer Science</strong><span>KL University, Guntur • 2023 – 2027 • CGPA: 9.17</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="container">
+  <div class="section-label">My Toolkit</div><h2 class="section-title">Skills & Technologies</h2>
+  <p class="section-description">Technologies and concepts I use to build, evaluate, and reason about intelligent systems.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><h3>Programming</h3><p>C • Python</p></div>
+    <div class="skill-card"><h3>AI & Machine Learning</h3><p>Artificial Intelligence • Machine Learning • Deep Learning</p></div>
+    <div class="skill-card"><h3>Computer Vision</h3><p>OpenCV • YOLO • Faster R-CNN • SIFT • Sliding Window</p></div>
+    <div class="skill-card"><h3>ML Frameworks</h3><p>TensorFlow • PyTorch</p></div>
+    <div class="skill-card"><h3>Databases</h3><p>PostgreSQL</p></div>
+    <div class="skill-card"><h3>Developer Tools</h3><p>VS Code • PyCharm • Jupyter • Google Colab • Anaconda</p></div>
+    <div class="skill-card"><h3>Computer Science</h3><p>Data Structures & Algorithms • OOP • Neural Networks</p></div>
+    <div class="skill-card"><h3>Soft Skills</h3><p>Problem Solving • Analytical Thinking • Communication</p></div>
+    <div class="skill-card"><h3>Other Strengths</h3><p>Team Collaboration • Adaptability • Continuous Learning</p></div>
+  </div>
+</div></section>
+
+<section class="projects" id="projects"><div class="container">
+  <div class="section-label">Featured Work</div><h2 class="section-title">Projects</h2>
+  <p class="section-description">A deep dive into the project where I compared four different detection strategies for identifying structural damage.</p>
+
+  <article class="project-card">
+    <div class="project-number">01 / COMPUTER VISION</div>
+    <h3>Railway Track Crack Detection</h3>
+    <p>Developed a railway track crack detection system using computer vision and deep learning, implementing and comparing four models — Sliding Window, SIFT, Faster R-CNN, and YOLO — to detect damaged and non-damaged track sections, evaluated on accuracy, precision, recall, and F1-score.</p>
+    <div class="project-tags"><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>PyTorch</span></div>
+
+    <div class="model-grid">
+      <div class="model-card"><h4>Sliding Window</h4><p>Exhaustive multi-scale patch classification baseline.</p></div>
+      <div class="model-card"><h4>SIFT</h4><p>Keypoint feature-matching against known crack patterns.</p></div>
+      <div class="model-card"><h4>Faster R-CNN</h4><p>Two-stage detector, strong on subtle hairline defects.</p></div>
+      <div class="model-card best"><h4>YOLO ✓ best</h4><p>One-stage, real-time — reached the top accuracy.</p></div>
+    </div>
+
+    <div class="metric-row">
+      <div class="m"><b>91%</b><span>Peak detection accuracy</span></div>
+      <div class="m"><b>4</b><span>Models compared</span></div>
+      <div class="m"><b>4</b><span>Evaluation metrics used</span></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="certifications"><div class="container">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications & Experience</h2>
+  <p class="section-description">Certifications and internship experience that reflect my hands-on learning in AI/ML and automation.</p>
+
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">01</div>
+      <div>
+        <h3>Advanced Automation Professional</h3>
+        <p>2026</p>
+        <span>Real-world automation applications & smart technologies</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">02</div>
+      <div>
+        <h3>Linguaskill Global Certification</h3>
+        <p>Cambridge • 2023</p>
+        <span>B1 Level Proficiency</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="intern-card">
+    <span class="when">June 2025 — August 2025</span>
+    <h3>Python Full Stack / AI-ML Virtual Internship</h3>
+    <ul>
+      <li>Applied AI/ML techniques including data preprocessing, model training, and evaluation.</li>
+      <li>Developed and implemented ML models using Python for real-world problem scenarios.</li>
+      <li>Strengthened understanding of algorithms, data handling, and model optimization techniques.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contact"><div class="container">
+  <div class="section-label">Get In Touch</div><h2 class="section-title">Let's build something useful.</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>I'm always interested in learning, collaborating on interesting projects, and exploring opportunities in AI, machine learning, and computer vision.</p>
+      <div class="contact-details">
+        <a href="mailto:2300032802cseh1@gmail.com">✉ 2300032802cseh1@gmail.com</a>
+        <a href="tel:+917674933749">☎ +91 7674933749</a>
+        <span>📍 Vijayawada, Andhra Pradesh</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/reethu-sai-shivani-kannuri-98323b3b2" target="_blank" rel="noopener noreferrer">in</a>
+        <a href="https://github.com/KShivani-04" target="_blank" rel="noopener noreferrer">GH</a>
+        <a href="mailto:2300032802cseh1@gmail.com">@</a>
+      </div>
+    </div>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="container">© 2026 Kannuri Reethu Sai Shivani. Built with HTML, CSS & JavaScript.</div></footer>
+
+<script>
+  const menuBtn=document.getElementById("menuBtn");
+  const navLinks=document.getElementById("navLinks");
+  menuBtn.addEventListener("click",()=>navLinks.classList.toggle("active"));
+  document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>navLinks.classList.remove("active")));
+
+  document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const name=document.getElementById("name").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const message=document.getElementById("message").value.trim();
+    const subject=encodeURIComponent("Portfolio Contact from "+name);
+    const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
+    window.location.href="mailto:2300032802cseh1@gmail.com?subject="+subject+"&body="+body;
+  });
+
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.style.opacity="1";
+        entry.target.style.transform="translateY(0)";
+      }
+    });
+  },{threshold:.12});
+
+  document.querySelectorAll(".skill-card,.project-card,.about-card,.about-text,.cert-card,.intern-card,.model-card").forEach(el=>{
+    el.style.opacity="0";
+    el.style.transform="translateY(20px)";
+    el.style.transition="opacity .6s ease,transform .6s ease";
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
